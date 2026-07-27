@@ -1,0 +1,75 @@
+# Enterprise Financial Valuation Platform Roadmap
+
+## Version 0.1 — Foundation
+
+### Version 0.1.1 — Project Initialization
+
+- Maven project
+- Java 17 configuration
+- JUnit 5 configuration
+- Repository documentation
+- Base application entry point
+- Git-ready project structure
+
+### Version 0.1.2 — Package Architecture
+
+- Application layer
+- Configuration layer
+- API layer
+- Provider layer
+- Cache layer
+- Model layer
+- Service layer
+- Valuation layer
+- Utility layer
+- Exception layer
+
+### Version 0.1.3 — Configuration
+
+- API configuration
+- Application configuration
+- Environment variable support
+- Validation
+
+### Version 0.1.4 — Logging
+
+- SLF4J
+- Logback
+- Logging configuration
+- Removal of direct console output
+
+### Version 0.1.5 — Exception Hierarchy
+
+- ApplicationException
+- ApiException
+- CacheException
+- ConfigurationException
+- ValidationException
+- ValuationException
+
+### Version 0.1.6 — Core Models
+
+- CompanyProfile
+- EnterpriseValue
+- CashFlowStatement
+- BalanceSheet
+- IncomeStatement
+- TreasuryRate
+- DcfInput
+- DcfResult
+
+### Version 0.1.7 — Foundation Integration
+
+- Application bootstrap
+- Configuration loading
+- Logging initialization
+- Foundation tests
+
+## Version 0.2 — Enterprise API Layer
+
+- Generic HTTP service
+- JSON service
+- FMP API client
+- Treasury API client
+- Provider abstraction
+- Response validation
