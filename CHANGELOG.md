@@ -3,9 +3,20 @@
 All notable changes to the Enterprise Financial Valuation Platform will be
 documented in this file.
 
-The project follows Semantic Versioning.
-
 ## [Unreleased]
+
+### Added
+
+- Layered package architecture
+- Package-level documentation
+- Architecture validation test
+
+### Changed
+
+- Moved the application entry point into the `app` package
+- Updated the development version to `0.1.2-SNAPSHOT`
+
+## [0.1.1]
 
 ### Added
 
@@ -13,12 +24,5 @@ The project follows Semantic Versioning.
 - Java 17 compiler configuration
 - JUnit 5 test configuration
 - Base application entry point
-- Initial project documentation
-- Git ignore rules
+- Initial repository documentation
 - Software design blueprint
-
-## [0.1.1] - Pending
-
-### Added
-
-- Project initialization foundation

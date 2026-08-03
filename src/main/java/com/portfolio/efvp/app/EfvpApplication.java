@@ -1,4 +1,4 @@
-package com.portfolio.efvp;
+package com.portfolio.efvp.app;
 
 /**
  * Main entry point for the Enterprise Financial Valuation Platform.

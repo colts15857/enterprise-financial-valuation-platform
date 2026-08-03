@@ -9,11 +9,28 @@ incrementally evolve into a broader financial analysis platform.
 
 ## Current Version
 
-Version `0.1.1-SNAPSHOT`
+Version `0.1.2-SNAPSHOT`
 
 ## Current Development Phase
 
-Project initialization and Maven foundation.
+Package architecture and responsibility boundaries.
+
+## Package Architecture
+
+| Package | Responsibility |
+|---|---|
+| `app` | Application startup and user-interface entry points |
+| `api` | Low-level HTTP and external API communication |
+| `cache` | Disk and memory caching |
+| `config` | Application and financial configuration |
+| `exception` | Typed application exceptions |
+| `math` | Financial and mathematical calculations |
+| `model` | Financial and valuation domain models |
+| `provider` | Financial data-provider abstractions |
+| `report` | Report generation and exports |
+| `service` | Application workflow coordination |
+| `util` | General-purpose utilities |
+| `valuation` | Valuation models and strategies |
 
 ## Planned Capabilities
 
