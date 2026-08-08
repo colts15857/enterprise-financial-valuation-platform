@@ -7,6 +7,22 @@ documented in this file.
 
 ### Added
 
+- Root application configuration
+- Dedicated FMP configuration
+- Dedicated Treasury configuration
+- Centralized DCF assumptions
+- Environment-variable API-key support
+- Configuration validation
+- Configuration unit tests
+
+### Changed
+
+- Updated development version to `0.1.3-SNAPSHOT`
+- Removed reliance on hard-coded API credentials
+- Separated FMP and Treasury configuration responsibilities
+
+### Added
+
 - Layered package architecture
 - Package-level documentation
 - Architecture validation test

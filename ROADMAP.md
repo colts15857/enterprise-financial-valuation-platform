@@ -24,7 +24,7 @@
 - Utility layer
 - Exception layer
 
-### Version 0.1.3 — Configuration
+### Version 0.1.3 — Configuration System ✅
 
 - API configuration
 - Application configuration
