@@ -31,7 +31,7 @@
 - Environment variable support
 - Validation
 
-### Version 0.1.4 — Logging
+### Version 0.1.4 — Logging ✅
 
 - SLF4J
 - Logback

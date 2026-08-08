@@ -1,62 +1,52 @@
 package com.portfolio.efvp.app;
 
 import com.portfolio.efvp.config.ApplicationConfig;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
- * Main entry point for the Enterprise Financial Valuation Platform.
- *
- * @author Matthew
+ * Main entry point for EFVP.
  */
 public final class EfvpApplication {
 
-    /**
-     * Prevents this class from being instantiated.
-     */
+    private static final Logger LOGGER =
+            LoggerFactory.getLogger(EfvpApplication.class);
+
     private EfvpApplication() {
     }
 
-    /**
-     * Starts EFVP.
-     *
-     * @param args command-line arguments
-     */
     public static void main(String[] args) {
+
+        LOGGER.info(
+                "Starting Enterprise Financial Valuation Platform v0.1.4"
+        );
 
         ApplicationConfig config =
                 ApplicationConfig.load();
 
-        System.out.println(
-                "Enterprise Financial Valuation Platform v0.1.3"
+        LOGGER.info(
+                "FMP API configured: {}",
+                config.fmp().hasApiKey()
         );
 
-        System.out.println(
-                "FMP API configured: "
-                + config.fmp().hasApiKey()
+        LOGGER.info(
+                "Market return assumption: {}%",
+                config.dcf().expectedMarketReturn() * 100
         );
 
-        System.out.printf(
-                "Market return assumption: %.2f%%%n",
-                config.dcf()
-                        .expectedMarketReturn()
-                        * 100
+        LOGGER.info(
+                "Terminal growth assumption: {}%",
+                config.dcf().terminalGrowthRate() * 100
         );
 
-        System.out.printf(
-                "Terminal growth assumption: %.2f%%%n",
-                config.dcf()
-                        .terminalGrowthRate()
-                        * 100
+        LOGGER.info(
+                "Forecast period: {} years",
+                config.dcf().totalForecastYears()
         );
 
-        System.out.printf(
-                "Forecast period: %d years%n",
-                config.dcf()
-                        .totalForecastYears()
-        );
-
-        System.out.println(
-                "Treasury endpoint: "
-                + config.treasury().endpoint()
+        LOGGER.info(
+                "Treasury endpoint: {}",
+                config.treasury().endpoint()
         );
     }
 }

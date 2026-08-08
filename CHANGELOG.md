@@ -7,6 +7,18 @@ documented in this file.
 
 ### Added
 
+- SLF4J logging API
+- Logback logging implementation
+- Centralized `logback.xml` configuration
+- Logging initialization test
+
+### Changed
+
+- Updated development version to `0.1.4-SNAPSHOT`
+- Replaced application startup console output with structured logging
+
+### Added
+
 - Root application configuration
 - Dedicated FMP configuration
 - Dedicated Treasury configuration
