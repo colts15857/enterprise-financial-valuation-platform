@@ -17,16 +17,50 @@ desktop graphical interface.
 
 ## Current Version
 
-**Version `0.1.4-SNAPSHOT`**
+**Version `0.1.6-SNAPSHOT`**
 
-### Current Development Phase
+## Current Development Phase
 
-**Structured Application Logging**
+**Core Financial Domain Models**
+
+## Domain Models
+
+EFVP represents financial information using strongly typed domain models
+rather than passing raw JSON throughout the application.
+
+Current models include:
+
+- `CompanyProfile`
+- `EnterpriseValue`
+- `CashFlowStatement`
+- `BalanceSheet`
+- `IncomeStatement`
+- `TreasuryRate`
+- `DcfInput`
+- `DcfResult`
+
+Currency and share quantities use `BigDecimal`.
+
+This allows API-specific JSON structures to remain isolated from the
+valuation engine.
+
+
+## Exception Handling
+
+EFVP uses a dedicated application exception hierarchy.
+
+```text
+EfvpException
+  |-- ApiException
+  |-- ConfigurationException
+  |-- CacheException
+  |-- ValidationException
+  |-- ValuationException
 
 Version 0.1.4 introduces centralized application logging using SLF4J and
 Logback.
 
----
+```
 
 ## Project Goals
 

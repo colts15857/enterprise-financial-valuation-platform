@@ -1,5 +1,7 @@
 package com.portfolio.efvp.config;
 
+import com.portfolio.efvp.exception.ConfigurationException;
+
 /**
  * Stores configurable assumptions for discounted cash flow valuation.
  *
@@ -68,21 +70,21 @@ public record DcfConfig(
 
         if (stageOneYears <= 0) {
 
-            throw new IllegalArgumentException(
+            throw new ConfigurationException(
                     "Stage-one years must be greater than zero."
             );
         }
 
         if (totalForecastYears <= 0) {
 
-            throw new IllegalArgumentException(
+            throw new ConfigurationException(
                     "Total forecast years must be greater than zero."
             );
         }
 
         if (stageOneYears > totalForecastYears) {
 
-            throw new IllegalArgumentException(
+            throw new ConfigurationException(
                     "Stage-one years cannot exceed total forecast years."
             );
         }
@@ -110,14 +112,14 @@ public record DcfConfig(
 
         if (!Double.isFinite(value)) {
 
-            throw new IllegalArgumentException(
+            throw new ConfigurationException(
                     fieldName + " must be finite."
             );
         }
 
         if (value < 0.0 || value >= 1.0) {
 
-            throw new IllegalArgumentException(
+            throw new ConfigurationException(
                     fieldName
                     + " must be at least 0 and less than 1."
             );

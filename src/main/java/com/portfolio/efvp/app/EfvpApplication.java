@@ -1,6 +1,8 @@
 package com.portfolio.efvp.app;
 
 import com.portfolio.efvp.config.ApplicationConfig;
+import com.portfolio.efvp.exception.EfvpException;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -10,43 +12,78 @@ import org.slf4j.LoggerFactory;
 public final class EfvpApplication {
 
     private static final Logger LOGGER =
-            LoggerFactory.getLogger(EfvpApplication.class);
+            LoggerFactory.getLogger(
+                    EfvpApplication.class
+            );
 
     private EfvpApplication() {
     }
 
+    /**
+     * Starts EFVP.
+     *
+     * @param args command-line arguments
+     */
     public static void main(String[] args) {
 
-        LOGGER.info(
-                "Starting Enterprise Financial Valuation Platform v0.1.4"
-        );
+        try {
 
-        ApplicationConfig config =
-                ApplicationConfig.load();
+            LOGGER.info(
+                    "Starting Enterprise Financial "
+                    + "Valuation Platform v0.1.6"
+            );
 
-        LOGGER.info(
-                "FMP API configured: {}",
-                config.fmp().hasApiKey()
-        );
+            ApplicationConfig config =
+                    ApplicationConfig.load();
 
-        LOGGER.info(
-                "Market return assumption: {}%",
-                config.dcf().expectedMarketReturn() * 100
-        );
+            LOGGER.info(
+                    "FMP API configured: {}",
+                    config.fmp().hasApiKey()
+            );
 
-        LOGGER.info(
-                "Terminal growth assumption: {}%",
-                config.dcf().terminalGrowthRate() * 100
-        );
+            LOGGER.info(
+                    "Market return assumption: {}%",
+                    config.dcf()
+                            .expectedMarketReturn()
+                            * 100
+            );
 
-        LOGGER.info(
-                "Forecast period: {} years",
-                config.dcf().totalForecastYears()
-        );
+            LOGGER.info(
+                    "Terminal growth assumption: {}%",
+                    config.dcf()
+                            .terminalGrowthRate()
+                            * 100
+            );
 
-        LOGGER.info(
-                "Treasury endpoint: {}",
-                config.treasury().endpoint()
-        );
+            LOGGER.info(
+                    "Forecast period: {} years",
+                    config.dcf()
+                            .totalForecastYears()
+            );
+
+            LOGGER.info(
+                    "Treasury endpoint: {}",
+                    config.treasury()
+                            .endpoint()
+            );
+
+            LOGGER.info(
+                    "EFVP initialization completed successfully."
+            );
+
+        } catch (EfvpException ex) {
+
+            LOGGER.error(
+                    "EFVP application failure: {}",
+                    ex.getMessage()
+            );
+
+        } catch (Exception ex) {
+
+            LOGGER.error(
+                    "Unexpected application failure.",
+                    ex
+            );
+        }
     }
 }

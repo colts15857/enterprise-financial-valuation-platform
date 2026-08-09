@@ -7,6 +7,39 @@ documented in this file.
 
 ### Added
 
+- Company profile domain model
+- Enterprise-value capital structure model
+- Cash-flow statement model
+- Balance-sheet model
+- Income-statement model
+- Treasury-rate model
+- DCF input model
+- DCF result model
+- Core model validation tests
+- BigDecimal-based currency and share representation
+
+### Changed
+
+- Updated development version to `0.1.6-SNAPSHOT`
+
+### Added
+
+- Root `EfvpException` application exception
+- `ApiException`
+- `ConfigurationException`
+- `CacheException`
+- `ValidationException`
+- `ValuationException`
+- Exception hierarchy unit tests
+- Application-level exception handling
+
+### Changed
+
+- Updated development version to `0.1.5-SNAPSHOT`
+- Configuration validation now uses EFVP-specific exceptions
+
+### Added
+
 - SLF4J logging API
 - Logback logging implementation
 - Centralized `logback.xml` configuration

@@ -1,5 +1,6 @@
 package com.portfolio.efvp.config;
 
+import com.portfolio.efvp.exception.ConfigurationException;
 import java.time.Duration;
 
 import org.junit.jupiter.api.Test;
@@ -28,7 +29,7 @@ class TreasuryConfigTest {
     void blankEndpointShouldFail() {
 
         assertThrows(
-                IllegalArgumentException.class,
+            ConfigurationException.class,
                 () -> new TreasuryConfig(
                         " ",
                         Duration.ofSeconds(10)
@@ -40,7 +41,7 @@ class TreasuryConfigTest {
     void zeroTimeoutShouldFail() {
 
         assertThrows(
-                IllegalArgumentException.class,
+            ConfigurationException.class,
                 () -> new TreasuryConfig(
                         "treasury-rates",
                         Duration.ZERO

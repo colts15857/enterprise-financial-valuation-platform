@@ -1,5 +1,6 @@
 package com.portfolio.efvp.config;
 
+import com.portfolio.efvp.exception.ConfigurationException;
 import java.time.Duration;
 
 import org.junit.jupiter.api.AfterEach;
@@ -68,7 +69,7 @@ class FmpConfigTest {
                 );
 
         assertThrows(
-                IllegalStateException.class,
+            ConfigurationException.class,
                 config::requireApiKey
         );
     }
@@ -96,7 +97,7 @@ class FmpConfigTest {
     void insecureUrlShouldFail() {
 
         assertThrows(
-                IllegalArgumentException.class,
+                ConfigurationException.class,
                 () -> new FmpConfig(
                         "http://example.com/",
                         "key",
@@ -109,11 +110,11 @@ class FmpConfigTest {
     void zeroTimeoutShouldFail() {
 
         assertThrows(
-                IllegalArgumentException.class,
-                () -> new FmpConfig(
-                        FmpConfig.DEFAULT_BASE_URL,
-                        "key",
-                        Duration.ZERO
+            ConfigurationException.class,
+            () -> new FmpConfig(
+                    FmpConfig.DEFAULT_BASE_URL,
+                    "key",
+                    Duration.ZERO
                 )
         );
     }

@@ -38,7 +38,7 @@
 - Logging configuration
 - Removal of direct console output
 
-### Version 0.1.5 — Exception Hierarchy
+### Version 0.1.5 — Exception Hierarchy ✅
 
 - ApplicationException
 - ApiException
@@ -47,7 +47,7 @@
 - ValidationException
 - ValuationException
 
-### Version 0.1.6 — Core Models
+### Version 0.1.6 — Core Models ✅
 
 - CompanyProfile
 - EnterpriseValue

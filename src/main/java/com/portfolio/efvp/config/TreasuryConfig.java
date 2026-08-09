@@ -1,5 +1,6 @@
 package com.portfolio.efvp.config;
 
+import com.portfolio.efvp.exception.ConfigurationException;
 import java.time.Duration;
 import java.util.Objects;
 
@@ -38,7 +39,7 @@ public record TreasuryConfig(
         endpoint = endpoint.trim();
 
         if (endpoint.isEmpty()) {
-            throw new IllegalArgumentException(
+            throw new ConfigurationException(
                     "Treasury endpoint cannot be blank."
             );
         }
@@ -51,7 +52,7 @@ public record TreasuryConfig(
         if (requestTimeout.isZero()
                 || requestTimeout.isNegative()) {
 
-            throw new IllegalArgumentException(
+            throw new ConfigurationException(
                     "Treasury request timeout must be greater than zero."
             );
         }

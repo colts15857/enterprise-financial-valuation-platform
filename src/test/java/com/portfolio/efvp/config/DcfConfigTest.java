@@ -1,5 +1,6 @@
 package com.portfolio.efvp.config;
 
+import com.portfolio.efvp.exception.ConfigurationException;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -49,14 +50,14 @@ class DcfConfigTest {
     void negativeTerminalGrowthShouldFail() {
 
         assertThrows(
-                IllegalArgumentException.class,
-                () -> new DcfConfig(
-                        0.04,
-                        0.10,
-                        -0.01,
-                        5,
-                        10
-                )
+            ConfigurationException.class,
+            () -> new DcfConfig(
+                    0.04,
+                    0.10,
+                    -0.01,
+                    5,
+                    10
+            )
         );
     }
 
@@ -64,7 +65,7 @@ class DcfConfigTest {
     void stageOneCannotExceedTotalYears() {
 
         assertThrows(
-                IllegalArgumentException.class,
+            ConfigurationException.class,
                 () -> new DcfConfig(
                         0.04,
                         0.10,
