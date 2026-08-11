@@ -17,7 +17,8 @@ desktop graphical interface.
 
 ## Current Version
 
-Version `0.1.8-SNAPSHOT`
+Version `0.2.1-SNAPSHOT`
+
 
 ## Current Development Phase
 

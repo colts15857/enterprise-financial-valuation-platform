@@ -7,6 +7,19 @@ documented in this file.
 
 ### Added
 
+- Reusable HTTP service
+- Simplified HTTP response model
+- HTTPS-only request validation
+- Request timeout handling
+- HTTP transport tests
+
+### Changed
+
+- Updated development version to `0.2.1-SNAPSHOT`
+
+
+### Added
+
 - Shared validation utilities
 - Ticker normalization utility
 - Validation utility tests

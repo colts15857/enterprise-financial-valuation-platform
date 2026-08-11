@@ -84,3 +84,12 @@ version. External data access begins in Version 0.2.
 - Treasury API client
 - Provider abstraction
 - Response validation
+
+
+#### v0.2.1 — HTTP Foundation ✅
+
+- Reusable HTTP service
+- Simplified HTTP response model
+- HTTPS-only request validation
+- Request timeout handling
+- HTTP transport tests
