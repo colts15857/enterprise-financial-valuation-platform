@@ -7,6 +7,23 @@ documented in this file.
 
 ### Added
 
+- `FmpApiClient`
+- `FmpEndpoint`
+- Company profile retrieval
+- Enterprise-value retrieval
+- Cash-flow statement retrieval
+- Income-statement retrieval
+- Balance-sheet retrieval
+- FMP response validation
+- FMP client construction tests
+- Manual live FMP smoke-test runner
+
+### Changed
+
+- Updated development version to `0.2.3-SNAPSHOT`
+
+### Added
+
 - Central Jackson JSON service
 - Shared ObjectMapper configuration
 - Java time-module support

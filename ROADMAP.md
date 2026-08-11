@@ -104,3 +104,15 @@ version. External data access begins in Version 0.2.
 - JSON serialization
 - JSON service unit tests
 
+#### v0.2.3 — FMP API Client ✅
+
+- `FmpApiClient`
+- `FmpEndpoint`
+- Company profile retrieval
+- Enterprise-value retrieval
+- Cash-flow statement retrieval
+- Income-statement retrieval
+- Balance-sheet retrieval
+- FMP response validation
+- FMP client construction tests
+- Manual live FMP smoke-test runner

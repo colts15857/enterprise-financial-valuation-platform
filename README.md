@@ -17,11 +17,31 @@ desktop graphical interface.
 
 ## Current Version
 
-Version `0.2.2-SNAPSHOT`
+Version `0.2.3-SNAPSHOT`
 
 ## Current Development Phase
 
-**Central JSON Service**
+**Financial Modeling Prep API Client**
+
+## Financial Modeling Prep Integration
+
+EFVP accesses Financial Modeling Prep through `FmpApiClient`.
+
+Current supported endpoints include:
+
+- Company Profile
+- Enterprise Values
+- Cash Flow Statements
+- Income Statements
+- Balance Sheet Statements
+
+`FmpApiClient` is responsible for FMP-specific request construction
+and basic response validation.
+
+The API key is never written to application logs.
+
+Automated unit tests do not make live external API requests.
+
 
 ## JSON Architecture
 
