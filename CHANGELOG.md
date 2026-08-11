@@ -7,6 +7,20 @@ documented in this file.
 
 ### Added
 
+- Central Jackson JSON service
+- Shared ObjectMapper configuration
+- Java time-module support
+- JSON tree parsing
+- Typed JSON mapping
+- JSON serialization
+- JSON service unit tests
+
+### Changed
+
+- Updated development version to `0.2.2-SNAPSHOT`
+
+### Added
+
 - Reusable HTTP service
 - Simplified HTTP response model
 - HTTPS-only request validation

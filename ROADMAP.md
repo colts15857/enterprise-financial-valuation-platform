@@ -93,3 +93,14 @@ version. External data access begins in Version 0.2.
 - HTTPS-only request validation
 - Request timeout handling
 - HTTP transport tests
+
+#### v0.2.2 — Central JSON Service ✅
+
+- Central Jackson JSON service
+- Shared ObjectMapper configuration
+- Java time-module support
+- JSON tree parsing
+- Typed JSON mapping
+- JSON serialization
+- JSON service unit tests
+

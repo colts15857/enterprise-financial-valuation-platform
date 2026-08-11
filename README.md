@@ -17,12 +17,29 @@ desktop graphical interface.
 
 ## Current Version
 
-Version `0.2.1-SNAPSHOT`
-
+Version `0.2.2-SNAPSHOT`
 
 ## Current Development Phase
 
-**Foundation Hardening and Validation**
+**Central JSON Service**
+
+## JSON Architecture
+
+EFVP uses Jackson for JSON serialization and deserialization.
+
+All Jackson configuration is centralized in `JsonService`.
+
+Responsibilities include:
+
+- parsing raw JSON
+- mapping JSON to typed Java objects
+- serializing Java objects
+- supporting Java date/time types
+- translating JSON parsing failures into EFVP exceptions
+
+Other application classes should not create their own `ObjectMapper`
+instances.
+
 
 ## Validation
 
