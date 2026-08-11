@@ -1,6 +1,8 @@
 package com.portfolio.efvp.model;
 
 import com.portfolio.efvp.exception.ValidationException;
+import com.portfolio.efvp.util.TickerUtils;
+import com.portfolio.efvp.util.ValidationUtils;
 import java.math.BigDecimal;
 import java.util.Objects;
 
@@ -19,47 +21,25 @@ public record CompanyProfile(
         double beta) {
 
     public CompanyProfile {
-        symbol = validateSymbol(symbol);
+        symbol =
+            TickerUtils.normalize(symbol);
 
-        Objects.requireNonNull(
-                companyName,
-                "Company name cannot be null."
-        );
-
-        companyName = companyName.trim();
-
-        if (companyName.isBlank()) {
-            throw new ValidationException(
-                    "Company name cannot be blank."
+        companyName =
+            ValidationUtils.requireNonBlank(
+                    companyName,
+                    "Company name"
             );
-        }
 
-        Objects.requireNonNull(
-                currentPrice,
-                "Current price cannot be null."
-        );
-
-        if (currentPrice.signum() < 0) {
-            throw new ValidationException(
-                    "Current stock price cannot be negative."
+        currentPrice =
+            ValidationUtils.requireNonNegative(
+                    currentPrice,
+                    "Current price"
             );
-        }
 
-        if (!Double.isFinite(beta)) {
-            throw new ValidationException(
-                    "Beta must be finite."
+        beta =
+            ValidationUtils.requireFinite(
+                    beta,
+                    "Beta"
             );
-        }
-    }
-
-    private static String validateSymbol(String value) {
-
-        if (value == null || value.isBlank()) {
-            throw new ValidationException(
-                    "Ticker symbol cannot be blank."
-            );
-        }
-
-        return value.trim().toUpperCase();
     }
 }

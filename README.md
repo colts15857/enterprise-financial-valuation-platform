@@ -17,11 +17,38 @@ desktop graphical interface.
 
 ## Current Version
 
-**Version `0.1.6-SNAPSHOT`**
+Version `0.1.8-SNAPSHOT`
 
 ## Current Development Phase
 
-**Core Financial Domain Models**
+**Foundation Hardening and Validation**
+
+## Validation
+
+EFVP centralizes common validation and normalization logic.
+
+Current utilities include:
+
+- `ValidationUtils`
+- `TickerUtils`
+
+These utilities prevent duplicated validation rules across domain models
+and services.
+
+Ticker symbols are normalized before entering the financial-data and
+valuation layers.
+
+**Foundation Integration**
+
+Version 0.1.7 connects the major foundation components:
+
+- configuration
+- structured logging
+- EFVP-specific exceptions
+- typed financial domain models
+- application bootstrap
+- integration testing
+
 
 ## Domain Models
 

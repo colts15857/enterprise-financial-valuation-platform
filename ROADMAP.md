@@ -58,12 +58,23 @@
 - DcfInput
 - DcfResult
 
-### Version 0.1.7 — Foundation Integration
+### Version 0.1.7 — Foundation Integration ✅
 
-- Application bootstrap
-- Configuration loading
-- Logging initialization
-- Foundation tests
+## Foundation Integration
+
+Version 0.1.7 connects the major foundation components:
+
+- configuration
+- structured logging
+- EFVP-specific exceptions
+- typed financial domain models
+- application bootstrap
+- integration testing
+
+The application still does not perform live API communication in this
+version. External data access begins in Version 0.2.
+
+#### v0.1.8 — Foundation Hardening & Validation ✅
 
 ## Version 0.2 — Enterprise API Layer
 

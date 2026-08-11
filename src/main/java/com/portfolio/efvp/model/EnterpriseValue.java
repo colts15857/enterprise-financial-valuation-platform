@@ -1,8 +1,8 @@
 package com.portfolio.efvp.model;
 
-import com.portfolio.efvp.exception.ValidationException;
+import com.portfolio.efvp.util.TickerUtils;
+import com.portfolio.efvp.util.ValidationUtils;
 import java.math.BigDecimal;
-import java.util.Objects;
 
 /**
  * Capital structure information used by the valuation engine.
@@ -20,47 +20,27 @@ public record EnterpriseValue(
 
     public EnterpriseValue {
 
-        if (symbol == null || symbol.isBlank()) {
-            throw new ValidationException(
-                    "Ticker symbol cannot be blank."
+    symbol =
+            TickerUtils.normalize(symbol);
+
+    sharesOutstanding =
+            ValidationUtils.requirePositive(
+                    sharesOutstanding,
+                    "Shares outstanding"
             );
-        }
 
-        symbol = symbol.trim().toUpperCase();
-
-        Objects.requireNonNull(
-                sharesOutstanding,
-                "Shares outstanding cannot be null."
-        );
-
-        Objects.requireNonNull(
-                totalCash,
-                "Total cash cannot be null."
-        );
-
-        Objects.requireNonNull(
-                totalDebt,
-                "Total debt cannot be null."
-        );
-
-        if (sharesOutstanding.signum() <= 0) {
-            throw new ValidationException(
-                    "Shares outstanding must be greater than zero."
+    totalCash =
+            ValidationUtils.requireNonNegative(
+                    totalCash,
+                    "Total cash"
             );
-        }
 
-        if (totalCash.signum() < 0) {
-            throw new ValidationException(
-                    "Total cash cannot be negative."
+    totalDebt =
+            ValidationUtils.requireNonNegative(
+                    totalDebt,
+                    "Total debt"
             );
-        }
-
-        if (totalDebt.signum() < 0) {
-            throw new ValidationException(
-                    "Total debt cannot be negative."
-            );
-        }
-    }
+}
 
     /**
      * Calculates net debt.

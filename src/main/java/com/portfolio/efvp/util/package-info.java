@@ -1,7 +1,7 @@
 /**
- * Contains general-purpose utility classes.
+ * General reusable utilities for EFVP.
  *
- * <p>Only utilities that do not belong to a more specific domain
- * package should be placed here.</p>
+ * <p>This package includes shared validation and normalization
+ * functionality that is used across multiple application layers.</p>
  */
 package com.portfolio.efvp.util;

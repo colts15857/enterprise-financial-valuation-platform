@@ -1,11 +1,26 @@
 package com.portfolio.efvp.model;
 
 import com.portfolio.efvp.exception.ValidationException;
+import com.portfolio.efvp.util.TickerUtils;
+import com.portfolio.efvp.util.ValidationUtils;
 import java.math.BigDecimal;
-import java.util.Objects;
 
 /**
- * Complete input required for a DCF valuation.
+ * Represents the complete set of inputs required for a DCF valuation.
+ *
+ * <p>This object contains already-prepared financial data and valuation
+ * assumptions. It does not know how the data was retrieved or cached.</p>
+ *
+ * @param symbol ticker symbol
+ * @param baseFreeCashFlow starting free cash flow
+ * @param sharesOutstanding total shares outstanding
+ * @param totalCash total cash and cash equivalents
+ * @param totalDebt total company debt
+ * @param discountRate discount rate represented as a decimal
+ * @param stageOneGrowthRate initial projected growth rate
+ * @param terminalGrowthRate perpetual terminal growth rate
+ * @param stageOneYears number of high-growth forecast years
+ * @param totalForecastYears total explicit forecast period
  */
 public record DcfInput(
         String symbol,
@@ -19,47 +34,58 @@ public record DcfInput(
         int stageOneYears,
         int totalForecastYears) {
 
+    /**
+     * Creates and validates DCF input.
+     */
     public DcfInput {
 
-        if (symbol == null || symbol.isBlank()) {
-            throw new ValidationException(
-                    "Ticker symbol cannot be blank."
-            );
-        }
+        symbol =
+                TickerUtils.normalize(symbol);
 
-        symbol = symbol.trim().toUpperCase();
+        baseFreeCashFlow =
+                ValidationUtils.requireNonNull(
+                        baseFreeCashFlow,
+                        "Base free cash flow"
+                );
 
-        Objects.requireNonNull(baseFreeCashFlow);
-        Objects.requireNonNull(sharesOutstanding);
-        Objects.requireNonNull(totalCash);
-        Objects.requireNonNull(totalDebt);
-        Objects.requireNonNull(discountRate);
-        Objects.requireNonNull(stageOneGrowthRate);
-        Objects.requireNonNull(terminalGrowthRate);
+        sharesOutstanding =
+                ValidationUtils.requirePositive(
+                        sharesOutstanding,
+                        "Shares outstanding"
+                );
 
-        if (sharesOutstanding.signum() <= 0) {
-            throw new ValidationException(
-                    "Shares outstanding must be greater than zero."
-            );
-        }
+        totalCash =
+                ValidationUtils.requireNonNegative(
+                        totalCash,
+                        "Total cash"
+                );
 
-        if (totalCash.signum() < 0
-                || totalDebt.signum() < 0) {
+        totalDebt =
+                ValidationUtils.requireNonNegative(
+                        totalDebt,
+                        "Total debt"
+                );
 
-            throw new ValidationException(
-                    "Cash and debt cannot be negative."
-            );
-        }
+        ValidationUtils.requireRate(
+                discountRate,
+                "Discount rate"
+        );
 
-        if (discountRate.signum() <= 0) {
-            throw new ValidationException(
-                    "Discount rate must be greater than zero."
-            );
-        }
+        stageOneGrowthRate =
+                ValidationUtils.requireNonNull(
+                        stageOneGrowthRate,
+                        "Stage-one growth rate"
+                );
+
+        ValidationUtils.requireRate(
+                terminalGrowthRate,
+                "Terminal growth rate"
+        );
 
         if (terminalGrowthRate.compareTo(discountRate) >= 0) {
             throw new ValidationException(
-                    "Terminal growth rate must be below the discount rate."
+                    "Terminal growth rate must be below "
+                    + "the discount rate."
             );
         }
 
@@ -69,20 +95,29 @@ public record DcfInput(
             );
         }
 
+        if (totalForecastYears <= 0) {
+            throw new ValidationException(
+                    "Total forecast years must be greater than zero."
+            );
+        }
+
         if (totalForecastYears < stageOneYears) {
             throw new ValidationException(
                     "Total forecast years cannot be shorter "
-                    + "than stage one."
+                    + "than the stage-one period."
             );
         }
     }
 
     /**
-     * Calculates net debt from the input.
+     * Calculates net debt.
      *
-     * @return debt minus cash
+     * <p>A negative result means the company has more cash than debt.</p>
+     *
+     * @return total debt minus total cash
      */
     public BigDecimal netDebt() {
+
         return totalDebt.subtract(totalCash);
     }
 }

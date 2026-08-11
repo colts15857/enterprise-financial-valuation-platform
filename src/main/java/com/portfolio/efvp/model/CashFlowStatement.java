@@ -1,16 +1,20 @@
 package com.portfolio.efvp.model;
 
-import com.portfolio.efvp.exception.ValidationException;
+import com.portfolio.efvp.util.TickerUtils;
+import com.portfolio.efvp.util.ValidationUtils;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Objects;
 
 /**
- * Cash-flow information used for free-cash-flow calculations.
+ * Represents selected cash-flow statement data used by EFVP.
+ *
+ * <p>This model is independent of any specific external API and stores
+ * financial values using {@link BigDecimal} for precision.</p>
  *
  * @param symbol ticker symbol
  * @param fiscalDate statement fiscal date
- * @param operatingCashFlow cash generated from operating activities
+ * @param operatingCashFlow net cash provided by operating activities
  * @param capitalExpenditure capital expenditure
  */
 public record CashFlowStatement(
@@ -19,37 +23,47 @@ public record CashFlowStatement(
         BigDecimal operatingCashFlow,
         BigDecimal capitalExpenditure) {
 
+    /**
+     * Creates and validates a cash-flow statement.
+     */
     public CashFlowStatement {
 
-        if (symbol == null || symbol.isBlank()) {
-            throw new ValidationException(
-                    "Ticker symbol cannot be blank."
-            );
-        }
-
-        symbol = symbol.trim().toUpperCase();
+        symbol =
+                TickerUtils.normalize(symbol);
 
         Objects.requireNonNull(
                 fiscalDate,
                 "Fiscal date cannot be null."
         );
 
-        Objects.requireNonNull(
-                operatingCashFlow,
-                "Operating cash flow cannot be null."
-        );
+        operatingCashFlow =
+                ValidationUtils.requireNonNull(
+                        operatingCashFlow,
+                        "Operating cash flow"
+                );
 
-        Objects.requireNonNull(
-                capitalExpenditure,
-                "Capital expenditure cannot be null."
-        );
+        capitalExpenditure =
+                ValidationUtils.requireNonNull(
+                        capitalExpenditure,
+                        "Capital expenditure"
+                );
     }
 
     /**
-     * Calculates unlevered base free cash flow using the current
-     * prototype convention.
+     * Calculates free cash flow using the current EFVP convention.
      *
-     * @return operating cash flow minus absolute capital expenditure
+     * <p>Financial APIs commonly report capital expenditure as a negative
+     * number. Using {@code abs()} prevents the sign convention of the source
+     * data from accidentally increasing free cash flow.</p>
+     *
+     * <p>The calculation is:</p>
+     *
+     * <pre>
+     * Free Cash Flow =
+     * Operating Cash Flow - |Capital Expenditure|
+     * </pre>
+     *
+     * @return calculated free cash flow
      */
     public BigDecimal freeCashFlow() {
 

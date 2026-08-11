@@ -7,6 +7,19 @@ documented in this file.
 
 ### Added
 
+- Shared validation utilities
+- Ticker normalization utility
+- Validation utility tests
+- Ticker validation tests
+
+### Changed
+
+- Updated development version to `0.1.8-SNAPSHOT`
+- Consolidated duplicate model validation
+- Standardized ticker normalization across domain models
+
+### Added
+
 - Company profile domain model
 - Enterprise-value capital structure model
 - Cash-flow statement model
@@ -17,6 +30,20 @@ documented in this file.
 - DCF result model
 - Core model validation tests
 - BigDecimal-based currency and share representation
+
+### Added
+
+- Application bootstrap layer
+- Foundation integration workflow
+- Core-domain integration fixture
+- Bootstrap tests
+- Foundation integration tests
+
+### Changed
+
+- Updated development version to `0.1.7-SNAPSHOT`
+- Simplified the main application entry point
+- Moved startup orchestration into `ApplicationBootstrap`
 
 ### Changed
 
