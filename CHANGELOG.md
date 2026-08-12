@@ -7,6 +7,19 @@ documented in this file.
 
 ### Added
 
+- Dedicated Treasury API client
+- Latest 10-year Treasury-rate retrieval
+- Treasury JSON validation
+- Treasury-to-domain-model mapping
+- Treasury client tests
+- Manual live Treasury integration test
+
+### Changed
+
+- Updated development version to `0.2.4-SNAPSHOT`
+
+### Added
+
 - `FmpApiClient`
 - `FmpEndpoint`
 - Company profile retrieval

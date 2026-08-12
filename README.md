@@ -17,11 +17,28 @@ desktop graphical interface.
 
 ## Current Version
 
-Version `0.2.3-SNAPSHOT`
+Version `0.2.4-SNAPSHOT`
 
 ## Current Development Phase
 
-**Financial Modeling Prep API Client**
+**Treasury API Client**
+
+## Treasury Integration
+
+EFVP isolates Treasury-rate retrieval through `TreasuryClient`.
+
+The current implementation retrieves Treasury data through Financial
+Modeling Prep while keeping the Treasury responsibility separate from
+company-data retrieval.
+
+The client currently provides the latest 10-year Treasury yield and maps
+the provider response into the `TreasuryRate` domain model.
+
+Treasury yields are stored internally as decimal rates.
+
+For example:
+
+`4.687%` becomes `0.04687`.
 
 ## Financial Modeling Prep Integration
 
