@@ -7,6 +7,26 @@ documented in this file.
 
 ### Added
 
+- `FinancialDataProvider` abstraction
+- `FmpProvider`
+- FMP-to-domain-model mapping
+- Company profile mapping
+- Enterprise-value mapping
+- Cash-flow statement mapping
+- Income-statement mapping
+- Balance-sheet mapping
+- Treasury-provider integration
+- Provider tests
+- Manual provider smoke test
+
+### Changed
+
+- Updated development version to `0.2.5-SNAPSHOT`
+- Application data access can now depend on provider abstractions
+  instead of FMP-specific clients
+
+### Added
+
 - Dedicated Treasury API client
 - Latest 10-year Treasury-rate retrieval
 - Treasury JSON validation

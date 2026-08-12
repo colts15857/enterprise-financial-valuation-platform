@@ -116,3 +116,26 @@ version. External data access begins in Version 0.2.
 - FMP response validation
 - FMP client construction tests
 - Manual live FMP smoke-test runner
+
+#### v0.2.4 — Treasury Client ✅
+
+- Dedicated Treasury API client
+- Latest 10-year Treasury-rate retrieval
+- Treasury JSON validation
+- Treasury-to-domain-model mapping
+- Treasury client tests
+- Manual live Treasury integration test
+
+#### v0.2.5 — Provider Layer ✅
+
+- `FinancialDataProvider` abstraction
+- `FmpProvider`
+- FMP-to-domain-model mapping
+- Company profile mapping
+- Enterprise-value mapping
+- Cash-flow statement mapping
+- Income-statement mapping
+- Balance-sheet mapping
+- Treasury-provider integration
+- Provider tests
+- Manual provider smoke test

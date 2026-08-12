@@ -17,11 +17,30 @@ desktop graphical interface.
 
 ## Current Version
 
-Version `0.2.4-SNAPSHOT`
+Version `0.2.5-SNAPSHOT`
 
 ## Current Development Phase
 
-**Treasury API Client**
+**Financial Data Provider Layer**
+
+
+## Financial Data Providers
+
+EFVP isolates external data providers behind the
+`FinancialDataProvider` interface.
+
+The current implementation is:
+
+`FmpProvider`
+
+The provider layer is responsible for converting external provider data
+into EFVP domain models.
+
+Application and valuation services do not depend directly on Financial
+Modeling Prep.
+
+This allows additional data providers to be introduced in future versions
+without rewriting valuation logic.
 
 ## Treasury Integration
 
