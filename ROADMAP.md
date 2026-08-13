@@ -74,7 +74,7 @@ Version 0.1.7 connects the major foundation components:
 The application still does not perform live API communication in this
 version. External data access begins in Version 0.2.
 
-#### v0.1.8 — Foundation Hardening & Validation ✅
+### v0.1.8 — Foundation Hardening & Validation ✅
 
 ## Version 0.2 — Enterprise API Layer
 
@@ -86,7 +86,7 @@ version. External data access begins in Version 0.2.
 - Response validation
 
 
-#### v0.2.1 — HTTP Foundation ✅
+### v0.2.1 — HTTP Foundation ✅
 
 - Reusable HTTP service
 - Simplified HTTP response model
@@ -94,7 +94,7 @@ version. External data access begins in Version 0.2.
 - Request timeout handling
 - HTTP transport tests
 
-#### v0.2.2 — Central JSON Service ✅
+### v0.2.2 — Central JSON Service ✅
 
 - Central Jackson JSON service
 - Shared ObjectMapper configuration
@@ -104,7 +104,7 @@ version. External data access begins in Version 0.2.
 - JSON serialization
 - JSON service unit tests
 
-#### v0.2.3 — FMP API Client ✅
+### v0.2.3 — FMP API Client ✅
 
 - `FmpApiClient`
 - `FmpEndpoint`
@@ -117,7 +117,7 @@ version. External data access begins in Version 0.2.
 - FMP client construction tests
 - Manual live FMP smoke-test runner
 
-#### v0.2.4 — Treasury Client ✅
+### v0.2.4 — Treasury Client ✅
 
 - Dedicated Treasury API client
 - Latest 10-year Treasury-rate retrieval
@@ -126,7 +126,7 @@ version. External data access begins in Version 0.2.
 - Treasury client tests
 - Manual live Treasury integration test
 
-#### v0.2.5 — Provider Layer ✅
+### v0.2.5 — Provider Layer ✅
 
 - `FinancialDataProvider` abstraction
 - `FmpProvider`
@@ -139,3 +139,14 @@ version. External data access begins in Version 0.2.
 - Treasury-provider integration
 - Provider tests
 - Manual provider smoke test
+
+### v0.2.6 — API Error Handling ✅
+
+- Centralized API error handler
+- API authentication exception
+- API subscription exception
+- API not-found exception
+- API rate-limit exception
+- API server exception
+- API response exception
+- HTTP status translation tests

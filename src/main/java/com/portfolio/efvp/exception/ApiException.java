@@ -1,7 +1,7 @@
 package com.portfolio.efvp.exception;
 
 /**
- * Represents failures while communicating with an external API.
+ * Base exception for failures involving an external API.
  */
 public class ApiException extends EfvpException {
 
@@ -10,7 +10,7 @@ public class ApiException extends EfvpException {
     /**
      * Creates an API exception without an HTTP status code.
      *
-     * @param message explanation of the failure
+     * @param message failure description
      */
     public ApiException(String message) {
         this(message, -1, null);
@@ -19,8 +19,8 @@ public class ApiException extends EfvpException {
     /**
      * Creates an API exception with an HTTP status code.
      *
-     * @param message explanation of the failure
-     * @param statusCode HTTP response status code
+     * @param message failure description
+     * @param statusCode HTTP status code
      */
     public ApiException(
             String message,
@@ -30,11 +30,11 @@ public class ApiException extends EfvpException {
     }
 
     /**
-     * Creates an API exception with status and underlying cause.
+     * Creates an API exception with an HTTP status and cause.
      *
-     * @param message explanation of the failure
-     * @param statusCode HTTP response status code
-     * @param cause original exception
+     * @param message failure description
+     * @param statusCode HTTP status code
+     * @param cause underlying cause
      */
     public ApiException(
             String message,
@@ -48,16 +48,16 @@ public class ApiException extends EfvpException {
     /**
      * Returns the HTTP status code.
      *
-     * @return HTTP status code, or -1 when unavailable
+     * @return status code, or -1 when unavailable
      */
     public int getStatusCode() {
         return statusCode;
     }
 
     /**
-     * Returns whether an HTTP status code is available.
+     * Returns whether this failure has an HTTP status code.
      *
-     * @return true when a status code exists
+     * @return true when a positive status code exists
      */
     public boolean hasStatusCode() {
         return statusCode > 0;

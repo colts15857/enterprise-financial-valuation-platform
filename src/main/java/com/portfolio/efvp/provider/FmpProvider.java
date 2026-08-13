@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.portfolio.efvp.api.FmpApiClient;
 import com.portfolio.efvp.api.TreasuryClient;
 import com.portfolio.efvp.exception.ApiException;
+import com.portfolio.efvp.exception.ApiResponseException;
 import com.portfolio.efvp.model.BalanceSheet;
 import com.portfolio.efvp.model.CashFlowStatement;
 import com.portfolio.efvp.model.CompanyProfile;
@@ -348,11 +349,10 @@ public final class FmpProvider
 
         } catch (RuntimeException ex) {
 
-            throw new ApiException(
+            throw new ApiResponseException(
                     "Unable to parse FMP date field '"
                     + fieldName
                     + "'.",
-                    -1,
                     ex
             );
         }
@@ -361,10 +361,10 @@ public final class FmpProvider
     /**
      * Creates a standard missing-field exception.
      */
-    private ApiException missingField(
+    private ApiResponseException missingField(
             String fieldName) {
 
-        return new ApiException(
+        return new ApiResponseException(
                 "FMP response is missing required field '"
                 + fieldName
                 + "'."

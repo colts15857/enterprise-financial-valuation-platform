@@ -7,6 +7,24 @@ documented in this file.
 
 ### Added
 
+- Centralized API error handler
+- API authentication exception
+- API subscription exception
+- API not-found exception
+- API rate-limit exception
+- API server exception
+- API response exception
+- HTTP status translation tests
+
+### Changed
+
+- Updated development version to `0.2.6-SNAPSHOT`
+- FMP API client now uses centralized HTTP error translation
+- Treasury client now uses centralized HTTP error translation
+- Provider mapping failures now use typed response exceptions
+
+### Added
+
 - `FinancialDataProvider` abstraction
 - `FmpProvider`
 - FMP-to-domain-model mapping

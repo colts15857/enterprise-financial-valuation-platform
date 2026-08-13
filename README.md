@@ -17,12 +17,31 @@ desktop graphical interface.
 
 ## Current Version
 
-Version `0.2.5-SNAPSHOT`
+Version `0.2.6-SNAPSHOT`
 
 ## Current Development Phase
 
-**Financial Data Provider Layer**
+**API Error Handling**
 
+
+
+## API Error Handling
+
+EFVP translates HTTP failures into typed application exceptions.
+
+Current API exceptions include:
+
+- `ApiAuthenticationException`
+- `ApiSubscriptionException`
+- `ApiNotFoundException`
+- `ApiRateLimitException`
+- `ApiServerException`
+- `ApiResponseException`
+
+HTTP transport failures are distinguished from malformed provider data.
+
+This allows application services and future user interfaces to provide
+clearer error messages without depending directly on HTTP status codes.
 
 ## Financial Data Providers
 

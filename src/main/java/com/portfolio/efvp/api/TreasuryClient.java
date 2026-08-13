@@ -7,6 +7,7 @@ import com.portfolio.efvp.api.JsonService;
 import com.portfolio.efvp.config.FmpConfig;
 import com.portfolio.efvp.config.TreasuryConfig;
 import com.portfolio.efvp.exception.ApiException;
+import com.portfolio.efvp.exception.ApiResponseException;
 import com.portfolio.efvp.model.TreasuryRate;
 
 import java.math.BigDecimal;
@@ -99,7 +100,10 @@ public final class TreasuryClient {
                         treasuryConfig.requestTimeout()
                 );
 
-        validateResponse(response);
+        ApiErrorHandler.validate(
+            response,
+            "Treasury-rate request"
+        );
 
         JsonNode root =
                 jsonService.readTree(
@@ -137,29 +141,6 @@ public final class TreasuryClient {
         return URI.create(url);
     }
 
-    /**
-     * Validates the HTTP response.
-     *
-     * @param response HTTP response
-     */
-    private void validateResponse(
-            HttpResponseData response) {
-
-        if (response == null) {
-            throw new ApiException(
-                    "Treasury API returned no HTTP response."
-            );
-        }
-
-        if (!response.isSuccessful()) {
-            throw new ApiException(
-                    "Treasury request failed with HTTP status "
-                    + response.statusCode()
-                    + ".",
-                    response.statusCode()
-            );
-        }
-    }
 
     /**
      * Extracts the latest Treasury record from the payload.
@@ -171,19 +152,19 @@ public final class TreasuryClient {
             JsonNode root) {
 
         if (root == null || root.isNull()) {
-            throw new ApiException(
+            throw new ApiResponseException(
                     "Treasury API returned a null payload."
             );
         }
 
         if (!root.isArray()) {
-            throw new ApiException(
+            throw new ApiResponseException(
                     "Treasury API returned an unexpected JSON structure."
             );
         }
 
         if (root.isEmpty()) {
-            throw new ApiException(
+            throw new ApiResponseException(
                     "Treasury API returned no rate data."
             );
         }

@@ -79,4 +79,24 @@ class EfvpExceptionTest {
                 )
         );
     }
+    
+    @Test
+    void subscriptionExceptionShouldRetain402() {
+
+        ApiSubscriptionException exception =
+            new ApiSubscriptionException(
+                    "Subscription required",
+                    402
+            );
+
+        assertEquals(
+            402,
+            exception.getStatusCode()
+        );
+
+        assertInstanceOf(
+            ApiException.class,
+            exception
+    );
+}
 }

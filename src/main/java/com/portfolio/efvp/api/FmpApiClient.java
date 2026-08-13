@@ -3,6 +3,7 @@ package com.portfolio.efvp.api;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.portfolio.efvp.config.FmpConfig;
 import com.portfolio.efvp.exception.ApiException;
+import com.portfolio.efvp.exception.ApiResponseException;
 import com.portfolio.efvp.util.TickerUtils;
 
 import java.net.URI;
@@ -167,15 +168,18 @@ public final class FmpApiClient {
         );
 
         HttpResponseData response =
-                httpService.get(
-                        uri,
-                        config.requestTimeout()
-                );
+        httpService.get(
+                uri,
+                config.requestTimeout()
+        );
 
-        validateResponse(
+        ApiErrorHandler.validate(
                 response,
-                endpoint,
-                normalizedTicker
+                "FMP endpoint '"
+                + endpoint.path()
+                + "' for ticker '"
+                + normalizedTicker
+                + "'"
         );
 
         JsonNode root =
@@ -232,43 +236,7 @@ public final class FmpApiClient {
         return URI.create(url);
     }
 
-    /**
-     * Validates the HTTP status returned by FMP.
-     *
-     * @param response HTTP response
-     * @param endpoint requested endpoint
-     * @param ticker requested ticker
-     */
-    private void validateResponse(
-            HttpResponseData response,
-            FmpEndpoint endpoint,
-            String ticker) {
-
-        if (response == null) {
-            throw new ApiException(
-                    "FMP returned no HTTP response for endpoint '"
-                    + endpoint.path()
-                    + "' and ticker '"
-                    + ticker
-                    + "'."
-            );
-        }
-
-        if (response.isSuccessful()) {
-            return;
-        }
-
-        throw new ApiException(
-                "FMP request failed for endpoint '"
-                + endpoint.path()
-                + "' and ticker '"
-                + ticker
-                + "' with HTTP status "
-                + response.statusCode()
-                + ".",
-                response.statusCode()
-        );
-    }
+ 
 
     /**
      * Validates the JSON payload returned by FMP.
@@ -284,18 +252,18 @@ public final class FmpApiClient {
 
         if (root == null || root.isNull()) {
 
-            throw new ApiException(
-                    "FMP returned a null payload for endpoint '"
-                    + endpoint.path()
-                    + "' and ticker '"
-                    + ticker
-                    + "'."
+            throw new ApiResponseException(
+                "FMP returned a null payload for endpoint '"
+                + endpoint.path()
+                + "' and ticker '"
+                + ticker
+                + "'."
             );
         }
 
         if (root.isArray() && root.isEmpty()) {
 
-            throw new ApiException(
+            throw new ApiResponseException(
                     "FMP returned no data for endpoint '"
                     + endpoint.path()
                     + "' and ticker '"
