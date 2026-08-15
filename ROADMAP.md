@@ -150,3 +150,21 @@ version. External data access begins in Version 0.2.
 - API server exception
 - API response exception
 - HTTP status translation tests
+
+### v0.2.7 — Integration Testing & Testability ✅
+
+- `HttpTransport` network abstraction
+- Deterministic test: HTTP transport
+- Reusable test: HTTP-response factory
+- Mock FMP response tests
+- Mock Treasury response tests
+- Provider mapping integration tests
+- HTTP 402 regression tests
+- HTTP 429 regression tests
+- HTTP 5xx regression tests
+- Malformed JSON regression tests
+- Missing provider-field tests
+- `FmpApiClient` will depend on `HttpTransport`
+- `TreasuryClient` will depend on `HttpTransport`
+- JSON parsing failures use `ApiResponseException`
+- Automated API tests will no longer require network connectivity

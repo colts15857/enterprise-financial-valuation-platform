@@ -27,7 +27,7 @@ public final class EfvpApplication {
 
             LOGGER.info(
                     "Starting Enterprise Financial "
-                    + "Valuation Platform v0.2.6"
+                    + "Valuation Platform v0.2.7"
             );
 
             ApplicationConfig config =

@@ -13,15 +13,65 @@ Future versions will expand the platform to support additional valuation
 models, financial analysis tools, portfolio functionality, reporting, and a
 desktop graphical interface.
 
----
+------------------------------------------------------------------------------------
 
 ## Current Version
 
-Version `0.2.6-SNAPSHOT`
+Version `0.2.7-SNAPSHOT`
 
 ## Current Development Phase
 
-**API Error Handling**
+**Integration Testing and Network Testability**
+
+
+
+## Network Testability
+
+EFVP isolates network transport behind the `HttpTransport` interface.
+
+Production requests use:
+
+`HttpService`
+
+Automated tests use deterministic in-memory HTTP responses.
+
+This allows API clients and provider mappings to be tested without:
+
+- external internet access
+- API credentials
+- provider rate limits
+- subscription availability
+- remote service uptime
+
+Live API smoke tests remain available separately and are disabled during
+normal automated builds.
+
+
+### Scenario Testing `v0.2.7`
+
+```Valid FMP profile```	            ✅
+```Ticker normalization```          ✅
+`Valid Treasury rate`	            ✅
+`Treasury percentage conversion`    ✅
+_______________________________________
+`FMP   →   CompanyProfile`          ✅
+`FMP   →   EnterpriseValue`         ✅
+`FMP   →   CashFlowStatement`       ✅
+_______________________________________
+
+`Negative net debt`	            ✅
+`Free cash flow`                    ✅
+`Malformed JSON`	            ✅
+`Missing JSON fields`	            ✅
+`Invalid Treasury date`	            ✅
+`HTTP 402`	                    ✅
+`HTTP 429`	                    ✅
+`HTTP 500`	                    ✅
+`HTTP 503`	                    ✅
+`Empty FMP response`	            ✅
+`No external network during build`  ✅
+
+
 
 
 

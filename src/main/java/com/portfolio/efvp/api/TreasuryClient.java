@@ -31,7 +31,7 @@ public final class TreasuryClient {
     private static final Logger LOGGER =
             LoggerFactory.getLogger(TreasuryClient.class);
 
-    private final HttpService httpService;
+    private final HttpTransport httpTransport;
     private final JsonService jsonService;
     private final FmpConfig fmpConfig;
     private final TreasuryConfig treasuryConfig;
@@ -39,18 +39,18 @@ public final class TreasuryClient {
     /**
      * Creates a Treasury client.
      *
-     * @param httpService shared HTTP service
+     * @param httpTransport shared HTTP service
      * @param jsonService shared JSON service
      * @param fmpConfig FMP configuration
      * @param treasuryConfig Treasury configuration
      */
     public TreasuryClient(
-            HttpService httpService,
+            HttpTransport httpTransport,
             JsonService jsonService,
             FmpConfig fmpConfig,
             TreasuryConfig treasuryConfig) {
 
-        if (httpService == null) {
+        if (httpTransport == null) {
             throw new IllegalArgumentException(
                     "HttpService cannot be null."
             );
@@ -74,7 +74,7 @@ public final class TreasuryClient {
             );
         }
 
-        this.httpService = httpService;
+        this.httpTransport = httpTransport;
         this.jsonService = jsonService;
         this.fmpConfig = fmpConfig;
         this.treasuryConfig = treasuryConfig;
@@ -95,7 +95,7 @@ public final class TreasuryClient {
         );
 
         HttpResponseData response =
-                httpService.get(
+                httpTransport.get(
                         uri,
                         treasuryConfig.requestTimeout()
                 );
@@ -194,7 +194,7 @@ public final class TreasuryClient {
         }
 
         if (yearTenNode == null || yearTenNode.isNull()) {
-            throw new ApiException(
+            throw new ApiResponseException(
                     "Treasury response is missing the 10-year rate."
             );
         }
@@ -223,9 +223,8 @@ public final class TreasuryClient {
 
         } catch (RuntimeException ex) {
 
-            throw new ApiException(
+            throw new ApiResponseException(
                     "Unable to map Treasury response.",
-                    -1,
                     ex
             );
         }

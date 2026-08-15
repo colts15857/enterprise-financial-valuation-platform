@@ -7,6 +7,28 @@ documented in this file.
 
 ### Added
 
+- `HttpTransport` network abstraction
+- Deterministic test HTTP transport
+- Reusable test HTTP-response factory
+- Mocked FMP response tests
+- Mocked Treasury response tests
+- Provider mapping integration tests
+- HTTP 402 regression tests
+- HTTP 429 regression tests
+- HTTP 5xx regression tests
+- Malformed JSON regression tests
+- Missing provider-field tests
+
+### Changed
+
+- Updated development version to `0.2.7-SNAPSHOT`
+- `FmpApiClient` now depends on `HttpTransport`
+- `TreasuryClient` now depends on `HttpTransport`
+- JSON parsing failures now use `ApiResponseException`
+- Automated API tests no longer require network connectivity
+
+### Added
+
 - Centralized API error handler
 - API authentication exception
 - API subscription exception

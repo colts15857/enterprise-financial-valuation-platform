@@ -2,7 +2,6 @@ package com.portfolio.efvp.api;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.portfolio.efvp.config.FmpConfig;
-import com.portfolio.efvp.exception.ApiException;
 import com.portfolio.efvp.exception.ApiResponseException;
 import com.portfolio.efvp.util.TickerUtils;
 
@@ -28,23 +27,23 @@ public final class FmpApiClient {
     private static final Logger LOGGER =
             LoggerFactory.getLogger(FmpApiClient.class);
 
-    private final HttpService httpService;
+    private final HttpTransport httpTransport;
     private final JsonService jsonService;
     private final FmpConfig config;
 
     /**
      * Creates an FMP client.
      *
-     * @param httpService shared EFVP HTTP service
+     * @param httpTransport shared EFVP HTTP service
      * @param jsonService shared EFVP JSON service
      * @param config FMP configuration
      */
     public FmpApiClient(
-            HttpService httpService,
+            HttpTransport httpTransport,
             JsonService jsonService,
             FmpConfig config) {
 
-        if (httpService == null) {
+        if (httpTransport == null) {
             throw new IllegalArgumentException(
                     "HttpService cannot be null."
             );
@@ -62,7 +61,7 @@ public final class FmpApiClient {
             );
         }
 
-        this.httpService = httpService;
+        this.httpTransport = httpTransport;
         this.jsonService = jsonService;
         this.config = config;
     }
@@ -168,7 +167,7 @@ public final class FmpApiClient {
         );
 
         HttpResponseData response =
-        httpService.get(
+        httpTransport.get(
                 uri,
                 config.requestTimeout()
         );

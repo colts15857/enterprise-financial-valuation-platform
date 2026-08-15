@@ -18,7 +18,7 @@ import org.slf4j.LoggerFactory;
  * <p>This class is intentionally unaware of financial-domain concepts.
  * It only handles transport-level concerns.</p>
  */
-public final class HttpService {
+public final class HttpService implements HttpTransport {
 
     private static final Logger LOGGER =
             LoggerFactory.getLogger(HttpService.class);
@@ -59,6 +59,7 @@ public final class HttpService {
      * @param timeout request timeout
      * @return simplified response
      */
+    @Override
     public HttpResponseData get(
             URI uri,
             Duration timeout) {

@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.portfolio.efvp.exception.ApiException;
+import com.portfolio.efvp.exception.ApiResponseException;
 
 /**
  * Central JSON parsing and mapping service for EFVP.
@@ -64,9 +65,8 @@ public final class JsonService {
 
         } catch (JsonProcessingException ex) {
 
-            throw new ApiException(
+            throw new ApiResponseException(
                     "Unable to parse JSON response.",
-                    -1,
                     ex
             );
         }
@@ -101,11 +101,10 @@ public final class JsonService {
 
         } catch (JsonProcessingException ex) {
 
-            throw new ApiException(
+            throw new ApiResponseException(
                     "Unable to map JSON response to "
                     + type.getSimpleName()
                     + ".",
-                    -1,
                     ex
             );
         }
