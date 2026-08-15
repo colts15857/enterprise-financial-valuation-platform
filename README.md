@@ -17,12 +17,34 @@ desktop graphical interface.
 
 ## Current Version
 
-Version `0.2.7-SNAPSHOT`
+Version `0.2.8-SNAPSHOT`
 
 ## Current Development Phase
 
-**Integration Testing and Network Testability**
+**API Integration Release**
 
+## Application API Integration
+
+EFVP composes external financial-data infrastructure during application
+bootstrap.
+
+Application services depend on the `FinancialDataProvider` abstraction
+rather than provider-specific API clients.
+
+The production dependency chain is:
+
+`FinancialDataService`
+→ `FinancialDataProvider`
+→ `FmpProvider`
+→ `FmpApiClient` / `TreasuryClient`
+→ `HttpTransport`
+
+`ProviderFactory` centralizes construction of provider-specific
+dependencies.
+
+Automated integration tests exercise the complete application data
+pipeline using deterministic HTTP responses and do not require internet
+access or API credentials.
 
 
 ## Network Testability

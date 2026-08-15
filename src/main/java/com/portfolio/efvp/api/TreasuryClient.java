@@ -1,9 +1,6 @@
 package com.portfolio.efvp.api;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import com.portfolio.efvp.api.HttpResponseData;
-import com.portfolio.efvp.api.HttpService;
-import com.portfolio.efvp.api.JsonService;
 import com.portfolio.efvp.config.FmpConfig;
 import com.portfolio.efvp.config.TreasuryConfig;
 import com.portfolio.efvp.exception.ApiException;

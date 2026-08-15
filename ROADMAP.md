@@ -168,3 +168,16 @@ version. External data access begins in Version 0.2.
 - `TreasuryClient` will depend on `HttpTransport`
 - JSON parsing failures use `ApiResponseException`
 - Automated API tests will no longer require network connectivity
+
+### v0.2.8 — API Integration Release ✅
+
+- Application-level financial-data service
+- Application runtime context
+- Provider factory and composition boundary
+- Complete offline application integration test
+- API architecture regression tests
+- Centralized provider construction
+
+- Application bootstrap now initializes financial-data dependencies
+- Application services depend on `FinancialDataProvider`
+- Provider-specific dependencies are isolated from service and valuation layers

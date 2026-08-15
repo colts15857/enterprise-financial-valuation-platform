@@ -5,6 +5,25 @@ documented in this file.
 
 ## [Unreleased]
 
+## [0.2.8]
+### Added
+
+- Application-level financial-data service
+- Application runtime context
+- Provider factory and composition boundary
+- Complete offline application integration test
+- API architecture regression tests
+- Centralized provider construction
+
+### Changed
+
+- Updated development version to `0.2.8-SNAPSHOT`
+- Application bootstrap now initializes financial-data dependencies
+- Application services depend on `FinancialDataProvider`
+- Provider-specific dependencies are isolated from service and valuation layers
+
+
+## [0.2.7]
 ### Added
 
 - `HttpTransport` network abstraction
@@ -27,6 +46,8 @@ documented in this file.
 - JSON parsing failures now use `ApiResponseException`
 - Automated API tests no longer require network connectivity
 
+
+## [0.2.6]
 ### Added
 
 - Centralized API error handler
@@ -45,6 +66,8 @@ documented in this file.
 - Treasury client now uses centralized HTTP error translation
 - Provider mapping failures now use typed response exceptions
 
+
+## [0.2.5]
 ### Added
 
 - `FinancialDataProvider` abstraction
@@ -65,6 +88,8 @@ documented in this file.
 - Application data access can now depend on provider abstractions
   instead of FMP-specific clients
 
+
+## [0.2.4]
 ### Added
 
 - Dedicated Treasury API client
@@ -78,6 +103,7 @@ documented in this file.
 
 - Updated development version to `0.2.4-SNAPSHOT`
 
+## [0.2.3]
 ### Added
 
 - `FmpApiClient`
@@ -95,6 +121,7 @@ documented in this file.
 
 - Updated development version to `0.2.3-SNAPSHOT`
 
+## [0.2.2]
 ### Added
 
 - Central Jackson JSON service
@@ -109,6 +136,7 @@ documented in this file.
 
 - Updated development version to `0.2.2-SNAPSHOT`
 
+## [0.2.1]
 ### Added
 
 - Reusable HTTP service
@@ -122,6 +150,7 @@ documented in this file.
 - Updated development version to `0.2.1-SNAPSHOT`
 
 
+## [0.1.8]
 ### Added
 
 - Shared validation utilities
@@ -135,19 +164,8 @@ documented in this file.
 - Consolidated duplicate model validation
 - Standardized ticker normalization across domain models
 
-### Added
 
-- Company profile domain model
-- Enterprise-value capital structure model
-- Cash-flow statement model
-- Balance-sheet model
-- Income-statement model
-- Treasury-rate model
-- DCF input model
-- DCF result model
-- Core model validation tests
-- BigDecimal-based currency and share representation
-
+## [0.1.7]
 ### Added
 
 - Application bootstrap layer
@@ -162,10 +180,27 @@ documented in this file.
 - Simplified the main application entry point
 - Moved startup orchestration into `ApplicationBootstrap`
 
+
+## [0.1.6]
+### Added
+
+- Company profile domain model
+- Enterprise-value capital structure model
+- Cash-flow statement model
+- Balance-sheet model
+- Income-statement model
+- Treasury-rate model
+- DCF input model
+- DCF result model
+- Core model validation tests
+- BigDecimal-based currency and share representation
+
 ### Changed
 
 - Updated development version to `0.1.6-SNAPSHOT`
 
+
+## [0.1.5]
 ### Added
 
 - Root `EfvpException` application exception
@@ -182,6 +217,8 @@ documented in this file.
 - Updated development version to `0.1.5-SNAPSHOT`
 - Configuration validation now uses EFVP-specific exceptions
 
+
+## [0.1.4]
 ### Added
 
 - SLF4J logging API
@@ -194,6 +231,8 @@ documented in this file.
 - Updated development version to `0.1.4-SNAPSHOT`
 - Replaced application startup console output with structured logging
 
+
+## [0.1.3]
 ### Added
 
 - Root application configuration
@@ -210,6 +249,8 @@ documented in this file.
 - Removed reliance on hard-coded API credentials
 - Separated FMP and Treasury configuration responsibilities
 
+
+## [0.1.2]
 ### Added
 
 - Layered package architecture
@@ -222,7 +263,6 @@ documented in this file.
 - Updated the development version to `0.1.2-SNAPSHOT`
 
 ## [0.1.1]
-
 ### Added
 
 - Initial Maven project structure

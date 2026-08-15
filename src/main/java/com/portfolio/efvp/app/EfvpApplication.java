@@ -2,6 +2,7 @@ package com.portfolio.efvp.app;
 
 import com.portfolio.efvp.config.ApplicationConfig;
 import com.portfolio.efvp.exception.EfvpException;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -11,35 +12,36 @@ import org.slf4j.LoggerFactory;
 public final class EfvpApplication {
 
     private static final Logger LOGGER =
-            LoggerFactory.getLogger(EfvpApplication.class);
+            LoggerFactory.getLogger(
+                    EfvpApplication.class
+            );
 
     private EfvpApplication() {
     }
 
-    /**
-     * Starts EFVP.
-     *
-     * @param args command-line arguments
-     */
     public static void main(String[] args) {
 
         try {
 
             LOGGER.info(
-                    "Starting Enterprise Financial "
-                    + "Valuation Platform v0.2.7"
+                    "Starting EFVP v0.2.8."
             );
 
             ApplicationConfig config =
                     ApplicationConfig.load();
 
             ApplicationBootstrap bootstrap =
-                    new ApplicationBootstrap(config);
+                    new ApplicationBootstrap(
+                            config
+                    );
 
-            bootstrap.initialize();
+            ApplicationContext context =
+                    bootstrap.initialize();
 
             LOGGER.info(
-                    "EFVP startup completed successfully."
+                    "EFVP ready. Financial data service initialized: {}",
+                    context.financialDataService()
+                            != null
             );
 
         } catch (EfvpException ex) {
@@ -52,7 +54,7 @@ public final class EfvpApplication {
         } catch (Exception ex) {
 
             LOGGER.error(
-                    "Unexpected application failure.",
+                    "Unexpected EFVP application failure.",
                     ex
             );
         }

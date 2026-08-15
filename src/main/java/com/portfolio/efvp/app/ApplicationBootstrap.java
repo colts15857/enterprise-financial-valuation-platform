@@ -1,63 +1,80 @@
 package com.portfolio.efvp.app;
 
 import com.portfolio.efvp.config.ApplicationConfig;
-import com.portfolio.efvp.exception.EfvpException;
+import com.portfolio.efvp.provider.FinancialDataProvider;
+import com.portfolio.efvp.provider.ProviderFactory;
+import com.portfolio.efvp.service.FinancialDataService;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Coordinates EFVP startup and foundation initialization.
+ * Initializes EFVP application dependencies.
  */
 public final class ApplicationBootstrap {
 
     private static final Logger LOGGER =
-            LoggerFactory.getLogger(ApplicationBootstrap.class);
+            LoggerFactory.getLogger(
+                    ApplicationBootstrap.class
+            );
 
     private final ApplicationConfig config;
+    private final FinancialDataProvider provider;
 
     /**
-     * Creates an application bootstrap instance.
+     * Creates the production application bootstrap.
      *
-     * @param config root application configuration
+     * @param config application configuration
      */
     public ApplicationBootstrap(
             ApplicationConfig config) {
 
+        this(
+                config,
+                ProviderFactory.createDefault(
+                        config
+                )
+        );
+    }
+
+    /**
+     * Creates a bootstrap with an explicitly supplied provider.
+     *
+     * <p>This constructor supports deterministic integration testing.</p>
+     *
+     * @param config application configuration
+     * @param provider financial-data provider
+     */
+    public ApplicationBootstrap(
+            ApplicationConfig config,
+            FinancialDataProvider provider) {
+
         if (config == null) {
             throw new IllegalArgumentException(
-                    "Application configuration cannot be null."
+                    "ApplicationConfig cannot be null."
+            );
+        }
+
+        if (provider == null) {
+            throw new IllegalArgumentException(
+                    "FinancialDataProvider cannot be null."
             );
         }
 
         this.config = config;
+        this.provider = provider;
     }
 
     /**
-     * Initializes the current EFVP foundation.
-     */
-    public void initialize() {
-
-        LOGGER.info(
-                "Initializing EFVP foundation."
-        );
-
-        logConfigurationState();
-
-        LOGGER.info(
-                "EFVP foundation initialized successfully."
-        );
-    }
-
-    /**
-     * Returns the root application configuration.
+     * Initializes the EFVP application runtime.
      *
-     * @return application configuration
+     * @return initialized application context
      */
-    public ApplicationConfig getConfig() {
-        return config;
-    }
+    public ApplicationContext initialize() {
 
-    private void logConfigurationState() {
+        LOGGER.info(
+                "Initializing EFVP application."
+        );
 
         LOGGER.info(
                 "FMP API configured: {}",
@@ -65,28 +82,30 @@ public final class ApplicationBootstrap {
         );
 
         LOGGER.info(
-                "Treasury endpoint: {}",
+                "Treasury endpoint configured: {}",
                 config.treasury().endpoint()
         );
 
-        LOGGER.info(
-                "Expected market return: {}%",
-                config.dcf()
-                        .expectedMarketReturn()
-                        * 100
-        );
+        FinancialDataService financialDataService =
+                new FinancialDataService(
+                        provider
+                );
+
+        ApplicationContext context =
+                new ApplicationContext(
+                        config,
+                        provider,
+                        financialDataService
+                );
 
         LOGGER.info(
-                "Terminal growth rate: {}%",
-                config.dcf()
-                        .terminalGrowthRate()
-                        * 100
+                "EFVP application initialization complete."
         );
 
-        LOGGER.info(
-                "Forecast period: {} years",
-                config.dcf()
-                        .totalForecastYears()
-        );
+        return context;
+    }
+
+    public ApplicationConfig getConfig() {
+        return config;
     }
 }
