@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-//import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Disabled;
 
 /**
  * Live integration smoke test for Financial Modeling Prep.
@@ -19,7 +19,12 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
  * FMP_API_KEY environment variable.</p>
  */
 
-//@Disabled("Manual live FMP integration test")
+/*
+*Flag to turn debugging on and off.
+*/
+@Disabled("Manual live FMP provider test")
+
+
 class FmpSmokeTest {
 
     @Test

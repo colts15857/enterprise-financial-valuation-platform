@@ -13,29 +13,31 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Client for Financial Modeling Prep (FMP) stable API endpoints.
+ * Client for retrieving company financial data from
+ * Financial Modeling Prep.
  *
- * <p>This class is responsible for FMP-specific request construction,
- * request execution, and basic response validation.</p>
+ * <p>This client is responsible for FMP-specific request construction,
+ * HTTP response validation, and basic payload validation.</p>
  *
- * <p>It intentionally returns provider JSON rather than EFVP domain
- * objects. Mapping provider data into domain models is handled by a
- * separate layer.</p>
+ * <p>Provider-specific JSON-to-domain-model mapping is handled by the
+ * provider layer rather than this client.</p>
  */
 public final class FmpApiClient {
 
     private static final Logger LOGGER =
-            LoggerFactory.getLogger(FmpApiClient.class);
+            LoggerFactory.getLogger(
+                    FmpApiClient.class
+            );
 
     private final HttpTransport httpTransport;
     private final JsonService jsonService;
     private final FmpConfig config;
 
     /**
-     * Creates an FMP client.
+     * Creates an FMP API client.
      *
-     * @param httpTransport shared EFVP HTTP service
-     * @param jsonService shared EFVP JSON service
+     * @param httpTransport HTTP transport implementation
+     * @param jsonService centralized JSON service
      * @param config FMP configuration
      */
     public FmpApiClient(
@@ -45,7 +47,7 @@ public final class FmpApiClient {
 
         if (httpTransport == null) {
             throw new IllegalArgumentException(
-                    "HttpService cannot be null."
+                    "HttpTransport cannot be null."
             );
         }
 
@@ -67,12 +69,13 @@ public final class FmpApiClient {
     }
 
     /**
-     * Retrieves company-profile data.
+     * Retrieves the company profile for a ticker.
      *
      * @param ticker stock ticker
-     * @return FMP profile JSON
+     * @return raw FMP JSON payload
      */
-    public JsonNode getCompanyProfile(String ticker) {
+    public JsonNode getCompanyProfile(
+            String ticker) {
 
         return getTickerEndpoint(
                 FmpEndpoint.PROFILE,
@@ -81,12 +84,13 @@ public final class FmpApiClient {
     }
 
     /**
-     * Retrieves enterprise-value data.
+     * Retrieves enterprise-value data for a ticker.
      *
      * @param ticker stock ticker
-     * @return FMP enterprise-value JSON
+     * @return raw FMP JSON payload
      */
-    public JsonNode getEnterpriseValues(String ticker) {
+    public JsonNode getEnterpriseValues(
+            String ticker) {
 
         return getTickerEndpoint(
                 FmpEndpoint.ENTERPRISE_VALUES,
@@ -95,12 +99,13 @@ public final class FmpApiClient {
     }
 
     /**
-     * Retrieves cash-flow statements.
+     * Retrieves cash-flow statements for a ticker.
      *
      * @param ticker stock ticker
-     * @return FMP cash-flow statement JSON
+     * @return raw FMP JSON payload
      */
-    public JsonNode getCashFlowStatements(String ticker) {
+    public JsonNode getCashFlowStatements(
+            String ticker) {
 
         return getTickerEndpoint(
                 FmpEndpoint.CASH_FLOW_STATEMENT,
@@ -109,12 +114,13 @@ public final class FmpApiClient {
     }
 
     /**
-     * Retrieves income statements.
+     * Retrieves income statements for a ticker.
      *
      * @param ticker stock ticker
-     * @return FMP income-statement JSON
+     * @return raw FMP JSON payload
      */
-    public JsonNode getIncomeStatements(String ticker) {
+    public JsonNode getIncomeStatements(
+            String ticker) {
 
         return getTickerEndpoint(
                 FmpEndpoint.INCOME_STATEMENT,
@@ -123,12 +129,13 @@ public final class FmpApiClient {
     }
 
     /**
-     * Retrieves balance-sheet statements.
+     * Retrieves balance-sheet statements for a ticker.
      *
      * @param ticker stock ticker
-     * @return FMP balance-sheet JSON
+     * @return raw FMP JSON payload
      */
-    public JsonNode getBalanceSheetStatements(String ticker) {
+    public JsonNode getBalanceSheetStatements(
+            String ticker) {
 
         return getTickerEndpoint(
                 FmpEndpoint.BALANCE_SHEET_STATEMENT,
@@ -137,18 +144,20 @@ public final class FmpApiClient {
     }
 
     /**
-     * Executes a ticker-specific FMP request.
+     * Executes a ticker-based FMP request.
      *
      * @param endpoint FMP endpoint
      * @param ticker stock ticker
-     * @return parsed JSON response
+     * @return parsed JSON payload
      */
     private JsonNode getTickerEndpoint(
             FmpEndpoint endpoint,
             String ticker) {
 
         String normalizedTicker =
-                TickerUtils.normalize(ticker);
+                TickerUtils.normalize(
+                        ticker
+                );
 
         URI uri =
                 buildTickerUri(
@@ -157,8 +166,8 @@ public final class FmpApiClient {
                 );
 
         /*
-         * Never log the complete URI because it contains
-         * the FMP API key.
+         * Do not log the URI because it contains
+         * the FMP API key as a query parameter.
          */
         LOGGER.info(
                 "Requesting FMP endpoint '{}' for ticker '{}'.",
@@ -167,20 +176,34 @@ public final class FmpApiClient {
         );
 
         HttpResponseData response =
-        httpTransport.get(
-                uri,
-                config.requestTimeout()
-        );
+                httpTransport.get(
+                        uri,
+                        config.requestTimeout()
+                );
 
+        /*
+         * Centralized HTTP status handling.
+         *
+         * Examples:
+         * 401/403 -> ApiAuthenticationException
+         * 402     -> ApiSubscriptionException
+         * 404     -> ApiNotFoundException
+         * 429     -> ApiRateLimitException
+         * 5xx     -> ApiServerException
+         */
         ApiErrorHandler.validate(
                 response,
                 "FMP endpoint '"
-                + endpoint.path()
-                + "' for ticker '"
-                + normalizedTicker
-                + "'"
+                        + endpoint.path()
+                        + "' for ticker '"
+                        + normalizedTicker
+                        + "'"
         );
 
+        /*
+         * JsonService handles malformed JSON and should
+         * convert parsing problems into ApiResponseException.
+         */
         JsonNode root =
                 jsonService.readTree(
                         response.body()
@@ -196,7 +219,7 @@ public final class FmpApiClient {
     }
 
     /**
-     * Builds the URI for a ticker-specific FMP endpoint.
+     * Builds an FMP ticker request URI.
      *
      * <p>The resulting URI contains the API key and therefore must
      * never be written to application logs.</p>
@@ -232,42 +255,55 @@ public final class FmpApiClient {
                         + "&apikey="
                         + encodedApiKey;
 
-        return URI.create(url);
+        return URI.create(
+                url
+        );
     }
 
- 
-
     /**
-     * Validates the JSON payload returned by FMP.
+     * Validates the structure of an FMP response payload.
      *
-     * @param root parsed JSON
-     * @param endpoint requested endpoint
-     * @param ticker requested ticker
+     * @param root parsed JSON payload
+     * @param endpoint endpoint requested
+     * @param ticker normalized ticker
      */
     private void validatePayload(
             JsonNode root,
             FmpEndpoint endpoint,
             String ticker) {
 
-        if (root == null || root.isNull()) {
+        if (root == null
+                || root.isNull()) {
 
             throw new ApiResponseException(
-                "FMP returned a null payload for endpoint '"
-                + endpoint.path()
-                + "' and ticker '"
-                + ticker
-                + "'."
+                    "FMP returned a null payload for endpoint '"
+                            + endpoint.path()
+                            + "' and ticker '"
+                            + ticker
+                            + "'."
             );
         }
 
-        if (root.isArray() && root.isEmpty()) {
+        if (!root.isArray()) {
+
+            throw new ApiResponseException(
+                    "FMP returned an unexpected payload structure "
+                            + "for endpoint '"
+                            + endpoint.path()
+                            + "' and ticker '"
+                            + ticker
+                            + "'. Expected a JSON array."
+            );
+        }
+
+        if (root.isEmpty()) {
 
             throw new ApiResponseException(
                     "FMP returned no data for endpoint '"
-                    + endpoint.path()
-                    + "' and ticker '"
-                    + ticker
-                    + "'."
+                            + endpoint.path()
+                            + "' and ticker '"
+                            + ticker
+                            + "'."
             );
         }
     }

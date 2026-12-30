@@ -12,6 +12,8 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
+
+
 /**
  * Manual live Treasury integration test.
  */
@@ -20,9 +22,8 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
  *Flag to turn Manual Treasury API debugging on.
 **/
 @Disabled("Manual live Treasury API test")
-  
-
-
+        
+        
 class TreasurySmokeTest {
 
     @Test
